@@ -1,0 +1,17 @@
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\exception\InvalidDateException.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\exception\DuplicateTaskException.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\service\NotificationService.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\model\Task.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\util\DateValidator.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\service\TaskService.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\service\CategoryService.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\service\ReportService.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\repository\TaskRepository.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\model\Category.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\util\TaskValidator.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\App.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\model\Priority.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\exception\TaskNotFoundException.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\exception\TaskValidationException.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\model\Status.java
+C:\Users\Administrator\eclipse-workspace\personal-task-manager\src\main\java\com\taskmanager\personal_task_manager\repository\CategoryRepository.java
