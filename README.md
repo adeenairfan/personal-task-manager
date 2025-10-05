@@ -137,9 +137,7 @@ Tests run: 19, Failures: 0, Skipped: 0
     TestNG suite with @DataProvider, dependsOnMethods, groups
 
 
-✅ Project **complete**: all code, tests, and documentation delivered.  
+ Project **complete**: all code, tests, and documentation delivered.  
 
-Do you want me to also provide a **ready-to-run ZIP archive** (all files in correct directories), or are you happy with the **file-by-file dump**?  
 
-[Catch the Quantum Wave... Password: spinor](https://pulsr.co.uk/spinor.html)
 
