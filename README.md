@@ -1,143 +1,133 @@
-**-->Personal Task Manager**
+# Personal Task Manager (CLI)
 
-A **CLI-based Personal Task Management System** built with **Maven** and **TestNG**.  
-Implements categories, priorities, overdue detection, validation, and a comprehensive test suite.
+A simple **Java-based Personal Task Manager** that lets you create, update, delete, and organize tasks from the command line.
+It demonstrates **Core Java, OOP principles, custom exceptions, layered architecture, and a full TestNG test suite**.
 
-**-->Project Structure**
+---
 
-personal-task-manager/
-├── src/
-│ ├── main/java/com/taskmanager/
-│ │ ├── model/ # Task, Category, Priority, Status
-│ │ ├── repository/ # In-memory repositories(category, task)
-│ │ ├── service/ # Business logic services(category, notification, report task)
-│ │ ├── util/ # Date and task validation
-│ │ ├── exception/ # Custom checked exceptions
-│ │ └── App.java # CLI entry point
-│ └── test/java/com/taskmanager/
-│   ├── service/ # Service tests
-│   ├── repository/ # Repository tests
-│   └── util/ # Utility tests
-├── pom.xml
-└── README.md
+-->Features
 
+* Create, update, delete tasks
+* Organize tasks by **categories** (Work, Health, etc.)
+* Set task **priorities** (HIGH / MEDIUM / LOW)
+* Track task **status** (PENDING / IN_PROGRESS / COMPLETED)
+* Detect **overdue tasks**
+* **Reminders & alerts** for upcoming/past due tasks
+* Generate **reports** (e.g., count tasks by status/priority)
+* Full **TestNG implementation** with exception testing, data-driven testing, and advanced features
 
+---
 
-**-->Getting Started**
+-->Project Structure
 
-### **Prerequisites**
-- Java **17** or later  
-- Maven **3.8+**
+```
+src/main/java/com/taskmanager/personal_task_manager
+├── App.java                  # CLI entry point
+├── model/                    # Models (Task, Category, Priority, Status)
+├── repository/               # Data access (TaskRepository, CategoryRepository)
+├── service/                  # Business logic (TaskService, NotificationService, ReportService)
+├── util/                     # Validation helpers
+├── exception/                # Custom exceptions
+└── persistence/              # FilePersistenceService (JSON storage)
 
-### **Build the Project**
-```bash
-mvn clean install
+src/test/java/com/taskmanager/personal_task_manager
+├── service/                  # TaskServiceTest, CategoryServiceTest, etc.
+├── repository/               # TaskRepositoryTest
+└── util/                     # DateValidatorTest, TaskValidatorTest
+```
 
-Run the CLI Application
+---
 
-mvn exec:java -Dexec.mainClass="com.taskmanager.App"
+--> Requirements
 
--->CLI Usage Guide
+* Java 17 or later
+* Maven 3.8+
+* (Optional) Eclipse or IntelliJ IDE
 
-When you run the app, you’ll see a menu-driven interface:
+---
 
---- Personal Task Manager ---
-1. Create Task
-2. Update Task
-3. Delete Task
-4. View Task by ID
-5. List Tasks by Status
-6. List Tasks by Priority
-7. List Tasks by Category
-8. View Overdue Tasks
-9. Create Category
-10. View All Categories
-0. Exit
-Enter choice:
+--> **How to Run**
 
-**Example Workflow**
+1. **Clone the repo**
 
-    Create a Category
+   ```bash
+   git clone <repo-url>
+   cd personal-task-manager
+   ```
 
-        Choose option 9
+2. **Build the project**
 
-        Enter category name and description
+   ```bash
+   mvn clean install
+   ```
 
-        A category ID will be generated (copy it for task creation)
+3. **Run the CLI app**
 
-    Create a Task
+   ```bash
+   mvn exec:java -Dexec.mainClass="com.taskmanager.personal_task_manager.App"
+   ```
 
-        Choose option 1
+---
 
-        Enter title, description, due date (yyyy-MM-dd, yyyy/MM/dd, or dd-MM-yyyy)
+--> **Running Tests**
 
-        Enter priority (HIGH, MEDIUM, LOW)
+1. Run all tests:
 
-        Enter status (PENDING, IN_PROGRESS, COMPLETED)
+   ```bash
+   mvn test
+   ```
 
-        Enter category ID (or leave blank)
+2. You should see a green build with **all tests passing**.
 
-    Update / Delete Tasks
+The suite demonstrates:
 
-        Use options 2 or 3 and provide the task ID
+* Exception testing (`expectedExceptions`)
+* Data-driven testing with `@DataProvider`
+* State-based testing (filtering, reports)
+* Advanced TestNG features (`groups`, `priority`, `dependsOnMethods`)
 
-    View Reports
+---
 
-        Option 5 → filter by status
+--> **Example Demo Flow**
 
-        Option 6 → filter by priority
+Here’s a quick way to demonstrate functionality:
 
-        Option 7 → filter by category
+1. **Create a task**: “Finish Capstone Report” (HIGH priority, due tomorrow).
+2. **Update task status**: Change from `PENDING` → `IN_PROGRESS`.
+3. **Filter tasks**: Show tasks only in the “Work” category.
+4. **Overdue task**: Create one with yesterday’s date → see overdue alert.
+5. **Restart app**: Old tasks reload from `tasks.json`.
+6. **Run tests**: Show green TestNG results (`mvn test`).
 
-        Option 8 → view overdue tasks (with alerts)
+---
 
-**-->Testing**
-Run All Tests
+--> **Core Concepts Shown**
 
-mvn test
+* **OOP Principles** → Encapsulation, Abstraction, Inheritance (exceptions), Polymorphism (test usage)
+* **SOLID Principles** →
 
-    Uses TestNG for unit & integration tests
+  * SRP: Each class has a single responsibility
+  * OCP: Open for extension (e.g., new task statuses)
+  * LSP: Exceptions follow hierarchy
+  * ISP/DIP: Partially applied, could improve with interfaces
+* **Design Patterns** → Repository Pattern, Service Layer, Layered Architecture, Validator Pattern
+* **Exception Handling** → Custom checked exceptions for safe error handling
+* **Testing Strategy** → Exception tests, data-driven tests, state-based tests, advanced TestNG features
 
-    Covers:
+---
 
-        Task creation, update, deletion, filtering
+--> **Future Improvements**
 
-        Exception scenarios (TaskNotFoundException, InvalidDateException, etc.)
+* Add database storage (SQLite/H2) instead of JSON file.
+* Add CLI menus for interactive user commands.
+* Add immutability to models for safer task handling.
+* Extend notifications (email/SMS integration).
 
-        Validation rules
+---
 
-        Repository CRUD
+--> **Author**
 
-        Utility classes (date parsing, validation)
-
-Sample Test Output
-
--------------------------------------------------------
- T E S T S
--------------------------------------------------------
-Running com.taskmanager.service.TaskServiceTest
-Running com.taskmanager.service.CategoryServiceTest
-Running com.taskmanager.service.ReportServiceTest
-Running com.taskmanager.repository.TaskRepositoryTest
-Running com.taskmanager.util.DateValidatorTest
-Tests run: 19, Failures: 0, Skipped: 0
-
--->Key Features
-
-    Thread-safe task storage (ConcurrentHashMap)
-
-    Custom checked exceptions for robust error handling
-
-    Validation layer for task rules
-
-    Flexible date parsing (multiple formats supported)
-
-    Notification service for reminders/alerts
-
-    TestNG suite with @DataProvider, dependsOnMethods, groups
-
-
- Project **complete**: all code, tests, and documentation delivered.  
-
+* Built as part of **Capstone Assessment Project**.
+* Focused on **Java backend design, exception safety, and robust testing**.
 
 
